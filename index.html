@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="RAGNAR GAME STORE: consoles, jogos e acessórios gamer.">
+<title>RAGNAR GAME STORE</title>
+<style>
+:root{--bg:#050505;--red:#ff1e2d;--tx:#fff;--mt:#9a9ea6;--card:#0e0e10;--ln:#232326;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+html{scroll-padding-top:70px;scroll-behavior:smooth}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--tx);font-family:"Segoe UI",system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3,.logo{font-family:Impact,"Arial Narrow",sans-serif;letter-spacing:.04em;text-transform:uppercase;font-weight:400}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+.logo{font-size:1.5rem}.logo b{color:var(--red);font-weight:400;text-shadow:0 0 14px var(--red)}
+header{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:50;display:flex;align-items:center;gap:16px;padding:12px 5vw;background:rgba(5,5,5,.8);backdrop-filter:blur(10px);border-bottom:1px solid var(--ln)}
+header nav{display:flex;gap:20px;margin-left:auto;font-size:.8rem;letter-spacing:.1em;color:var(--mt)}
+header nav a:hover{color:var(--tx)}
+.cartbtn{position:relative;min-width:44px;min-height:44px;font-size:1.3rem}
+.cartbtn span{position:absolute;top:2px;right:0;background:var(--red);border-radius:10px;font-size:.7rem;padding:1px 6px}
+.btn{display:inline-block;background:var(--red);padding:13px 26px;font-weight:700;letter-spacing:.12em;font-size:.8rem;border-radius:3px;box-shadow:0 0 24px rgba(255,30,45,.45);transition:.25s;min-height:44px}
+.btn:hover{transform:translateY(-2px);box-shadow:0 0 40px rgba(255,30,45,.8)}
+.btn.ghost{background:none;border:1px solid var(--mt);box-shadow:none}.btn.ghost:hover{border-color:var(--red)}
+section{padding:90px 5vw;position:relative}
+h2{font-size:clamp(1.8rem,5vw,3rem);margin-bottom:8px}h2 em{color:var(--red);font-style:normal}
+.sub{color:var(--mt);margin-bottom:34px}
+.rv{opacity:0;transform:translateY(40px);transition:1s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
+#hero{height:100vh;min-height:620px;display:flex;align-items:center;overflow:hidden;padding:0 5vw;background:radial-gradient(ellipse at 70% 50%,#3a0509 0%,#050505 65%)}
+#hero canvas{position:absolute;inset:0;width:100%;height:100%}
+.hin{position:relative;z-index:2;max-width:560px;will-change:transform,opacity}
+.hin .logo{font-size:clamp(3rem,10vw,6rem);line-height:1;text-shadow:0 0 40px rgba(255,30,45,.5)}
+.hin h1{font-size:clamp(1.3rem,3.4vw,2.2rem);margin:18px 0 8px}
+.hin p{color:var(--mt);margin-bottom:28px}
+.hart{position:absolute;right:4vw;top:50%;width:min(46vw,520px);transform:translateY(-50%);z-index:1;filter:drop-shadow(0 30px 40px #000) drop-shadow(0 0 60px rgba(255,30,45,.35));animation:fl 6s ease-in-out infinite;will-change:transform}
+@keyframes fl{50%{margin-top:-18px}}
+@media(max-width:760px){header nav{display:none}.hart{width:70vw;right:50%;transform:translate(50%,0);top:auto;bottom:6vh;opacity:.55}.cartbtn{margin-left:auto}}
+#car{overflow:hidden}
+.stage{position:relative;height:430px;perspective:1100px;touch-action:pan-y;user-select:none}
+.sl{position:absolute;left:50%;top:0;width:min(78vw,340px);margin-left:calc(min(78vw,340px)/-2);height:420px;border-radius:12px;padding:20px;display:flex;flex-direction:column;justify-content:flex-end;border:1px solid var(--ln);transition:.7s cubic-bezier(.2,.7,.2,1);overflow:hidden}
+.sl svg{position:absolute;top:30px;left:10%;width:80%}
+.sl h3{font-size:1.4rem;position:relative}.sl p{color:#c9c9cc;font-size:.85rem;margin:6px 0 14px;position:relative}.sl .btn{position:relative;align-self:flex-start;padding:10px 18px}
+.ctl{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:20px}
+.ctl>button{width:44px;height:44px;border:1px solid var(--ln);border-radius:50%;font-size:1.2rem}.ctl>button:hover{border-color:var(--red)}
+.dot{width:10px!important;height:10px!important;min-height:0;border-radius:50%;background:#333;border:0!important;padding:0}.dot.on{background:var(--red);box-shadow:0 0 10px var(--red)}
+.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.cat{height:200px;border-radius:10px;border:1px solid var(--ln);position:relative;overflow:hidden;display:flex;align-items:flex-end;padding:18px;background:linear-gradient(160deg,#16161a,#0a0a0b);transition:.4s;text-align:left;width:100%}
+.cat svg{position:absolute;right:8px;top:12px;width:55%;transition:.5s}
+.cat:hover{border-color:var(--red);box-shadow:0 0 30px rgba(255,30,45,.3);transform:translateY(-4px)}.cat:hover svg{transform:scale(1.12) rotate(-4deg)}
+.cat h3{position:relative;font-size:1.2rem}
+.bar{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px}
+.bar input,.bar select{background:var(--card);border:1px solid var(--ln);color:var(--tx);padding:11px 12px;border-radius:4px;font:inherit;min-height:44px;max-width:100%}
+.bar input[type=search]{flex:1;min-width:200px}.bar label{display:flex;align-items:center;gap:6px;color:var(--mt);font-size:.85rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px}
+.pc{background:var(--card);border:1px solid var(--ln);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:6px;transition:.35s;position:relative}
+.pc:hover{border-color:var(--red);transform:translateY(-5px);box-shadow:0 10px 40px rgba(255,30,45,.18)}
+.pc .art{height:150px;display:grid;place-items:center;background:radial-gradient(circle,#26090d,transparent 70%);margin-bottom:6px}.pc .art svg{width:70%;max-height:140px}
+.pc small{color:var(--mt)}.pc h3{font-size:1.05rem}
+.pr{font-size:1.25rem;font-weight:700}.pr s{color:var(--mt);font-size:.85rem;font-weight:400;margin-right:6px}.pr i{font-style:normal;color:var(--red);font-size:.8rem;margin-left:6px}
+.stk{font-size:.75rem}.stk.ok{color:#3ddc84}.stk.no{color:#ff6b6b}
+.tag{position:absolute;top:12px;left:12px;background:var(--red);font-size:.65rem;padding:3px 8px;border-radius:2px;letter-spacing:.1em;z-index:1}
+.row{display:flex;gap:8px;margin-top:auto;padding-top:8px}.row .btn{padding:10px;flex:1;text-align:center;font-size:.72rem;letter-spacing:.06em}
+.demo{color:var(--mt);font-size:.78rem;margin-top:16px}
+#lan{background:radial-gradient(ellipse at 30% 50%,#400710,#050505 70%);display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center;overflow:hidden}
+#lan h2{font-size:clamp(2.4rem,8vw,5.5rem);line-height:1}#lan svg{width:100%;filter:drop-shadow(0 0 50px rgba(255,30,45,.6))}
+@media(max-width:760px){#lan{grid-template-columns:1fr}}
+.modal{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.8);display:none;place-items:center;padding:16px}.modal.open{display:grid}
+.box{background:var(--card);border:1px solid var(--red);border-radius:12px;max-width:640px;width:100%;max-height:88vh;overflow:auto;padding:24px;position:relative;box-shadow:0 0 60px rgba(255,30,45,.3)}
+.box .x{position:absolute;top:8px;right:8px;width:44px;height:44px;font-size:1.4rem}.box p{color:#c9c9cc;margin:10px 0;line-height:1.55}.box h3{margin-top:14px}
+.pd{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center}@media(max-width:600px){.pd{grid-template-columns:1fr}}
+#drawer{position:fixed;top:0;right:0;bottom:0;width:min(100%,400px);background:#0b0b0c;border-left:1px solid var(--red);z-index:95;transform:translateX(105%);transition:.4s;display:flex;flex-direction:column;padding:20px}#drawer.open{transform:none}
+#items{flex:1;overflow:auto;margin:14px 0}
+.ci{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--ln);font-size:.9rem}.ci>div:first-child{flex:1}
+.ci button{width:32px;height:32px;border:1px solid var(--ln);border-radius:4px}
+.tot{display:flex;justify-content:space-between;font-size:1.2rem;margin-bottom:12px}
+#toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,80px);background:var(--red);padding:12px 20px;border-radius:4px;z-index:99;transition:.4s}#toast.on{transform:translate(-50%,0)}
+footer{border-top:1px solid var(--ln);padding:50px 5vw 30px;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:28px;color:var(--mt);font-size:.88rem}
+footer h4{color:var(--tx);margin-bottom:10px;letter-spacing:.1em}footer a,footer button{display:block;padding:4px 0;text-align:left}footer a:hover,footer button:hover{color:var(--red)}
+.cur{position:fixed;width:18px;height:18px;border:2px solid var(--red);border-radius:50%;pointer-events:none;z-index:200;transition:transform .15s;display:none;margin:-9px 0 0 -9px}
+@media(pointer:fine){.cur{display:block}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style></head><body>
+<div class="cur" id="cur"></div>
+<header><a href="#hero" class="logo">RAG<b>NAR</b></a>
+<nav><a href="#car">CONSOLES</a><a href="#cats">CATEGORIAS</a><a href="#loja">LOJA</a><a href="#lan">LANÇAMENTOS</a><a href="#ofertas">OFERTAS</a></nav>
+<button class="cartbtn" id="cb" aria-label="Abrir carrinho">🛒<span id="cc">0</span></button></header>
+
+<section id="hero"><canvas id="pc"></canvas>
+<div class="hin" id="hin"><div class="logo">RAG<b>NAR</b></div><h1>O PRÓXIMO NÍVEL COMEÇA AQUI.</h1><p>Tecnologia, performance e diversão em um só lugar.</p><a class="btn" href="#loja">EXPLORAR LOJA</a></div>
+<div class="hart" id="hart"></div></section>
+
+<section id="car"><h2 class="rv">CONSOLES EM <em>DESTAQUE</em></h2><p class="sub rv">Arraste, use as setas ou toque nos indicadores.</p>
+<div class="stage" id="stage"></div><div class="ctl"><button id="pv" aria-label="Anterior">‹</button><span id="dots" style="display:flex;gap:10px"></span><button id="nx" aria-label="Próximo">›</button></div></section>
+
+<section id="cats"><h2 class="rv">CATE<em>GORIAS</em></h2><p class="sub rv">Encontre o seu setup.</p><div class="cats" id="catg"></div></section>
+
+<section id="loja"><h2 class="rv">ESTO<em>QUE</em></h2><p class="sub rv">Produtos demonstrativos até a configuração do estoque real.</p>
+<div class="bar"><input type="search" id="q" placeholder="Pesquisar produtos…" aria-label="Pesquisar"><select id="fc"></select><select id="fb"></select>
+<select id="fp"><option value="">Qualquer preço</option><option value="0-300">Até R$ 300</option><option value="300-1000">R$ 300 a 1.000</option><option value="1000-99999">Acima de R$ 1.000</option></select>
+<select id="fs"><option value="">Ordenar</option><option value="sold">Mais vendidos</option><option value="new">Lançamentos</option><option value="asc">Menor preço</option></select>
+<label><input type="checkbox" id="fa"> Só disponíveis</label></div>
+<div class="grid" id="grid"></div><p class="demo">* Preços e disponibilidade fictícios, apenas para demonstração.</p></section>
+
+<section id="lan"><div class="rv"><small style="color:var(--red);letter-spacing:.2em">LANÇAMENTO</small><h2>NINTENDO<br><em>SWITCH 2</em></h2><p class="sub">A nova geração chegou. Mais potência, mais diversão.</p><button class="btn" data-d="p6">CONFERIR LANÇAMENTO</button></div><div class="rv" id="lart"></div></section>
+
+<section id="ofertas"><h2 class="rv">OFER<em>TAS</em></h2><p class="sub rv">Descontos aparecem somente quando configurados.</p><div class="grid" id="offg"></div></section>
+
+<footer><div><div class="logo">RAG<b>NAR</b> GAME STORE</div><p style="margin-top:10px">Dados da loja (endereço, CNPJ, horário): a configurar.</p></div>
+<div><h4>NAVEGAÇÃO</h4><a href="#car">Consoles</a><a href="#loja">Loja</a><a href="#lan">Lançamentos</a><a href="#ofertas">Ofertas</a></div>
+<div><h4>CONTATO</h4><a id="wl" href="#">WhatsApp</a><a href="#">Instagram</a><a href="#">YouTube</a></div>
+<div><h4>LEGAL</h4><button data-l="priv">Política de Privacidade</button><button data-l="term">Termos de Uso</button></div></footer>
+
+<div class="modal" id="md"><div class="box"><button class="x" aria-label="Fechar">✕</button><div id="mb"></div></div></div>
+<aside id="drawer"><div style="display:flex;justify-content:space-between"><h3>SEU CARRINHO</h3><button id="cx" aria-label="Fechar" style="width:44px;height:44px">✕</button></div>
+<div id="items"></div><div class="tot"><span>Subtotal</span><b id="sub">R$ 0,00</b></div><div class="tot"><span>Total</span><b id="tot">R$ 0,00</b></div>
+<button class="btn" id="fin">FINALIZAR PEDIDO</button><p class="demo">Sem pagamento real. Pedido enviado por WhatsApp.</p></aside>
+<div id="toast"></div>
+<script>
+const WA="5500000000000"; // configurar número da loja
+const R=v=>v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+const $=s=>document.querySelector(s);
+function art(t,c){const g=`<defs><linearGradient id="g${t}${c.slice(1)}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4f4f6"/><stop offset="1" stop-color="#4a4a52"/></linearGradient></defs>`;const f=`url(#g${t}${c.slice(1)})`;
+const m={
+ps:`<rect x="70" y="20" width="60" height="150" rx="18" fill="${f}"/><rect x="85" y="25" width="30" height="140" rx="12" fill="#0b0b0e"/><rect x="95" y="40" width="10" height="100" rx="5" fill="${c}"/>`,
+sl:`<rect x="75" y="30" width="50" height="140" rx="16" fill="#111"/><path d="M75 60Q60 100 75 140V60M125 60Q140 100 125 140V60" fill="${f}"/><rect x="96" y="45" width="8" height="90" rx="4" fill="${c}"/>`,
+xb:`<rect x="55" y="35" width="90" height="125" rx="6" fill="#0c0c0c" stroke="#333"/><circle cx="100" cy="70" r="26" fill="#111" stroke="${c}" stroke-width="3"/><circle cx="100" cy="70" r="8" fill="${c}"/>`,
+xs:`<rect x="45" y="65" width="110" height="70" rx="6" fill="${f}"/><circle cx="125" cy="100" r="18" fill="#111" stroke="${c}" stroke-width="3"/>`,
+sw:`<rect x="30" y="50" width="26" height="100" rx="10" fill="#e8223a"/><rect x="144" y="50" width="26" height="100" rx="10" fill="#27a9e1"/><rect x="58" y="52" width="84" height="96" rx="4" fill="#0a0a0a" stroke="#444"/><rect x="64" y="58" width="72" height="84" fill="${c}" opacity=".55"/>`,
+ct:`<path d="M45 90Q35 150 60 150Q75 150 85 125H115Q125 150 140 150Q165 150 155 90Q150 65 125 65H75Q50 65 45 90Z" fill="${f}"/><circle cx="75" cy="95" r="10" fill="#111"/><circle cx="125" cy="115" r="10" fill="#111"/><circle cx="130" cy="88" r="5" fill="${c}"/>`,
+hs:`<path d="M50 110V95Q50 45 100 45T150 95V110" fill="none" stroke="${f}" stroke-width="10"/><rect x="38" y="95" width="26" height="50" rx="10" fill="#111" stroke="${c}" stroke-width="3"/><rect x="136" y="95" width="26" height="50" rx="10" fill="#111" stroke="${c}" stroke-width="3"/>`,
+kb:`<rect x="20" y="70" width="160" height="60" rx="8" fill="#111" stroke="${c}"/>${[0,1,2].map(r=>[...Array(10)].map((_,i)=>`<rect x="${28+i*15}" y="${77+r*16}" width="11" height="11" rx="2" fill="${f}"/>`).join("")).join("")}`,
+gm:`<rect x="60" y="25" width="80" height="120" rx="4" fill="#0a0a0a" stroke="${c}" stroke-width="2"/><rect x="68" y="35" width="64" height="55" fill="${c}" opacity=".7"/><rect x="68" y="100" width="64" height="8" fill="${f}"/>`,
+ac:`<circle cx="100" cy="90" r="48" fill="#111" stroke="${c}" stroke-width="3"/><rect x="85" y="70" width="30" height="40" rx="4" fill="${f}"/>`};
+return `<svg viewBox="0 0 200 180" xmlns="http://www.w3.org/2000/svg">${g}<ellipse cx="100" cy="170" rx="55" ry="6" fill="#000" opacity=".6"/>${m[t]}</svg>`}
+const P=[
+{id:"p1",n:"PlayStation 5",b:"Sony",c:"Consoles",t:"ps",col:"#2a6bff",p:3999,o:4499,s:1,sold:90,d:"Console de nova geração com SSD ultrarrápido."},
+{id:"p2",n:"PlayStation 5 Slim",b:"Sony",c:"Consoles",t:"sl",col:"#6aa0ff",p:3799,s:1,sold:80,d:"Design compacto e mais leve."},
+{id:"p3",n:"Xbox Series X",b:"Microsoft",c:"Consoles",t:"xb",col:"#3ddc84",p:4299,o:4799,s:1,sold:70,d:"O Xbox mais potente já feito."},
+{id:"p4",n:"Xbox Series S",b:"Microsoft",c:"Consoles",t:"xs",col:"#9fe870",p:2399,s:0,sold:60,d:"Compacto, digital e veloz."},
+{id:"p5",n:"Nintendo Switch OLED",b:"Nintendo",c:"Consoles",t:"sw",col:"#ff4d5e",p:2299,s:1,sold:75,d:"Tela OLED vibrante, jogue em qualquer lugar."},
+{id:"p6",n:"Nintendo Switch 2",b:"Nintendo",c:"Consoles",t:"sw",col:"#ff1e2d",p:3599,s:1,sold:50,nw:1,d:"A nova geração da Nintendo."},
+{id:"p7",n:"Jogo de Aventura (demo)",b:"Genérica",c:"Jogos",t:"gm",col:"#ff1e2d",p:249,o:299,s:1,sold:40,nw:1,d:"Produto demonstrativo."},
+{id:"p8",n:"Controle Sem Fio Pro",b:"Genérica",c:"Controles",t:"ct",col:"#ff1e2d",p:449,s:1,sold:85,d:"Controle ergonômico com vibração."},
+{id:"p9",n:"Headset 7.1 Surround",b:"Genérica",c:"Headsets",t:"hs",col:"#ff1e2d",p:329,o:399,s:1,sold:55,d:"Áudio imersivo e microfone com cancelamento de ruído."},
+{id:"p10",n:"Teclado Mecânico RGB",b:"Genérica",c:"Teclados e mouses",t:"kb",col:"#ff1e2d",p:279,s:0,sold:35,d:"Switches mecânicos e iluminação."},
+{id:"p11",n:"Base de Carregamento",b:"Genérica",c:"Acessórios gamer",t:"ac",col:"#ff1e2d",p:129,s:1,sold:20,nw:1,d:"Carrega dois controles ao mesmo tempo."}];
+const CATS=["Consoles","Jogos","Controles","Headsets","Teclados e mouses","Acessórios gamer"],CT={Consoles:"ps",Jogos:"gm",Controles:"ct",Headsets:"hs","Teclados e mouses":"kb","Acessórios gamer":"ac"};
+let cart={};try{cart=JSON.parse(localStorage.getItem("rg")||"{}")}catch(e){}
+const save=()=>{try{localStorage.setItem("rg",JSON.stringify(cart))}catch(e){}};
+const find=id=>P.find(x=>x.id==id);
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.k);toast.k=setTimeout(()=>t.classList.remove("on"),1800)}
+function card(p){const off=p.o?Math.round((1-p.p/p.o)*100):0;
+return `<article class="pc rv">${p.nw?'<span class="tag">NOVO</span>':""}<div class="art">${art(p.t,p.col)}</div><small>${p.b} · ${p.c}</small><h3>${p.n}</h3>
+<div class="pr">${p.o?`<s>${R(p.o)}</s>`:""}${R(p.p)}${off?`<i>-${off}%</i>`:""}</div><small>ou 10x de ${R(p.p/10)} (demo)</small>
+<span class="stk ${p.s?"ok":"no"}">${p.s?"● Disponível":"● Indisponível"}</span>
+<div class="row"><button class="btn" data-a="${p.id}" ${p.s?"":"disabled style='opacity:.4'"}>COMPRAR</button><button class="btn ghost" data-d="${p.id}">DETALHES</button></div></article>`}
+function render(){const q=$("#q").value.toLowerCase(),c=$("#fc").value,b=$("#fb").value,pr=$("#fp").value,s=$("#fs").value,a=$("#fa").checked;
+let l=P.filter(p=>(!q||(p.n+p.b+p.c).toLowerCase().includes(q))&&(!c||p.c==c)&&(!b||p.b==b)&&(!a||p.s));
+if(pr){const[x,y]=pr.split("-").map(Number);l=l.filter(p=>p.p>=x&&p.p<=y)}
+if(s=="sold")l.sort((x,y)=>y.sold-x.sold);if(s=="new")l=l.filter(p=>p.nw);if(s=="asc")l.sort((x,y)=>x.p-y.p);
+$("#grid").innerHTML=l.length?l.map(card).join(""):"<p class='sub'>Nenhum produto encontrado.</p>";obs()}
+$("#fc").innerHTML='<option value="">Todas as categorias</option>'+CATS.map(c=>`<option>${c}</option>`).join("");
+$("#fb").innerHTML='<option value="">Todas as marcas</option>'+[...new Set(P.map(p=>p.b))].map(c=>`<option>${c}</option>`).join("");
+["#q","#fc","#fb","#fp","#fs","#fa"].forEach(i=>$(i).addEventListener("input",render));
+$("#offg").innerHTML=P.filter(p=>p.o).map(card).join("");
+$("#catg").innerHTML=CATS.map(c=>`<button class="cat rv" data-c="${c}">${art(CT[c],"#ff1e2d")}<h3>${c}</h3></button>`).join("");
+$("#hart").innerHTML=art("ps","#ff1e2d");$("#lart").innerHTML=art("sw","#ff1e2d");
+// carrossel
+const C=P.slice(0,6);let ix=0;
+$("#stage").innerHTML=C.map(p=>`<div class="sl" style="background:radial-gradient(circle at 50% 30%,${p.col}55,#0a0a0b 70%)">${art(p.t,p.col)}<h3>${p.n}</h3><p>${p.d}</p><button class="btn" data-d="${p.id}">VER PRODUTO</button></div>`).join("");
+$("#dots").innerHTML=C.map((_,i)=>`<button class="dot" data-i="${i}" aria-label="Item ${i+1}"></button>`).join("");
+function pos(){document.querySelectorAll(".sl").forEach((e,k)=>{const d=k-ix,a=Math.abs(d);e.style.transform=`translateX(${d*58}%) translateZ(${-a*180}px) rotateY(${-d*28}deg) scale(${1-a*.08})`;e.style.opacity=a>2?0:1-a*.28;e.style.zIndex=9-a;e.style.pointerEvents=a?"none":"auto";e.style.boxShadow=a?"none":"0 0 60px "+C[k].col+"66"});
+document.querySelectorAll(".dot").forEach((e,k)=>e.classList.toggle("on",k==ix))}
+const go=n=>{ix=(n+C.length)%C.length;pos()};pos();
+$("#pv").onclick=()=>go(ix-1);$("#nx").onclick=()=>go(ix+1);
+$("#dots").onclick=e=>{if(e.target.dataset.i)go(+e.target.dataset.i)};
+let sx=null;const st=$("#stage");st.addEventListener("pointerdown",e=>sx=e.clientX);
+addEventListener("pointerup",e=>{if(sx!==null){const d=e.clientX-sx;if(Math.abs(d)>50)go(ix+(d<0?1:-1));sx=null}});
+// cart
+function drawCart(){const ks=Object.keys(cart);let t=0,n=0;
+$("#items").innerHTML=ks.length?ks.map(k=>{const p=find(k),q=cart[k];t+=p.p*q;n+=q;return `<div class="ci"><div>${p.n}<br><small style="color:var(--mt)">${R(p.p)}</small></div><button data-m="${k}" aria-label="Menos">−</button>${q}<button data-pl="${k}" aria-label="Mais">+</button><button data-r="${k}" aria-label="Remover">✕</button></div>`}).join(""):"<p class='sub'>Carrinho vazio.</p>";
+$("#cc").textContent=n;$("#sub").textContent=$("#tot").textContent=R(t);save()}
+const add=id=>{cart[id]=(cart[id]||0)+1;drawCart();toast("Adicionado ao carrinho ✓")};
+$("#cb").onclick=()=>$("#drawer").classList.add("open");$("#cx").onclick=()=>$("#drawer").classList.remove("open");
+$("#fin").onclick=()=>{const ks=Object.keys(cart);if(!ks.length)return toast("Carrinho vazio");
+const tx="Olá! Quero finalizar este pedido na RAGNAR GAME STORE:\n"+ks.map(k=>`${cart[k]}x ${find(k).n}`).join("\n")+"\nTotal: "+$("#tot").textContent;
+window.open(`https://wa.me/${WA}?text=${encodeURIComponent(tx)}`,"_blank","noopener")};
+// modais
+const LEG={priv:["Política de Privacidade","Modelo a adaptar à operação real, conforme a LGPD (Lei 13.709/2018). Coletamos apenas os dados necessários ao pedido (nome, contato, endereço de entrega). Os dados não são vendidos. O titular pode solicitar acesso, correção ou exclusão pelo canal de contato. O carrinho é guardado apenas no seu navegador. Controlador, base legal e prazos de retenção: a definir pela loja."],
+term:["Termos de Uso","Modelo a adaptar. Preços, estoque e condições de pagamento e entrega são confirmados no fechamento do pedido. Imagens são ilustrativas. A loja pode alterar ofertas sem aviso prévio. Política de troca e garantia conforme o Código de Defesa do Consumidor. Razão social e CNPJ: a configurar."]};
+function open(h){$("#mb").innerHTML=h;$("#md").classList.add("open")}
+$("#md").onclick=e=>{if(e.target.id=="md"||e.target.classList.contains("x"))$("#md").classList.remove("open")};
+addEventListener("keydown",e=>{if(e.key=="Escape"){$("#md").classList.remove("open");$("#drawer").classList.remove("open")}});
+document.addEventListener("click",e=>{const t=e.target.closest("button,a");if(!t)return;const D=t.dataset;
+if(D.a)add(D.a);else if(D.pl){cart[D.pl]++;drawCart()}else if(D.m){if(--cart[D.m]<1)delete cart[D.m];drawCart()}else if(D.r){delete cart[D.r];drawCart()}
+else if(D.l)open(`<h3>${LEG[D.l][0]}</h3><p>${LEG[D.l][1]}</p>`);
+else if(D.c){$("#fc").value=D.c;render();$("#loja").scrollIntoView()}
+else if(D.d){const p=find(D.d);open(`<div class="pd"><div class="art">${art(p.t,p.col)}</div><div><small>${p.b} · ${p.c}</small><h3 style="font-size:1.6rem">${p.n}</h3><p>${p.d}</p><div class="pr">${p.o?`<s>${R(p.o)}</s>`:""}${R(p.p)}</div><span class="stk ${p.s?"ok":"no"}">${p.s?"● Disponível":"● Indisponível"}</span><p style="font-size:.8rem">Produto demonstrativo.</p><button class="btn" data-a="${p.id}" ${p.s?"":"disabled"}>COMPRAR</button></div></div>`)}
+if(t.id=="wl"){e.preventDefault();window.open(`https://wa.me/${WA}`,"_blank","noopener")}});
+// rolagem
+function obs(){const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}}),{threshold:.1});document.querySelectorAll(".rv:not(.in)").forEach(e=>io.observe(e))}
+const hin=$("#hin"),hart=$("#hart");let tk=0;
+addEventListener("scroll",()=>{if(tk)return;tk=requestAnimationFrame(()=>{tk=0;const y=Math.min(scrollY,innerHeight);hin.style.transform=`translateY(${y*.35}px)`;hin.style.opacity=1-y/(innerHeight*.8);hart.style.translate=`0 ${-y*.2}px`;hart.style.scale=1+y/innerHeight*.25},{passive:true})});
+// partículas
+const cv=$("#pc"),cx=cv.getContext("2d");let W,H;const ps=[...Array(innerWidth<760?25:55)].map(()=>({x:Math.random(),y:Math.random(),r:Math.random()*1.8+.4,v:Math.random()*.0004+.0001}));
+function sz(){W=cv.width=cv.offsetWidth;H=cv.height=cv.offsetHeight}sz();addEventListener("resize",sz);
+(function f(){cx.clearRect(0,0,W,H);ps.forEach(p=>{p.y-=p.v;if(p.y<0)p.y=1;cx.fillStyle="rgba(255,40,50,.6)";cx.beginPath();cx.arc(p.x*W,p.y*H,p.r,0,7);cx.fill()});requestAnimationFrame(f)})();
+const cur=$("#cur");addEventListener("pointermove",e=>{cur.style.left=e.clientX+"px";cur.style.top=e.clientY+"px";cur.style.transform=e.target.closest("button,a,input,select")?"scale(1.8)":"none"});
+drawCart();render();obs();
+</script></body></html>
