@@ -103,6 +103,8 @@ button,a,input,select{touch-action:manipulation}
 header{padding-left:max(5vw,env(safe-area-inset-left));padding-right:max(5vw,env(safe-area-inset-right))}
 #drawer{padding-top:calc(20px + env(safe-area-inset-top,0px));padding-bottom:calc(20px + env(safe-area-inset-bottom,0px))}
 @media(max-width:760px){
+  /* Safari iOS: evita conteúdo invisível aguardando evento de rolagem */
+  .rv,.rv.in{opacity:1!important;transform:none!important;transition:none!important}
   .intro-glow{filter:blur(24px);animation:none}
   .intro-grid{animation:none;opacity:.12}
   section{padding:72px 20px}
@@ -265,7 +267,28 @@ else if(D.c){$("#fc").value=D.c;render();$("#loja").scrollIntoView()}
 else if(D.d){const p=find(D.d);open(`<div class="pd"><div class="art">${art(p.t,p.col)}</div><div><small>${p.b} · ${p.c}</small><h3 style="font-size:1.6rem">${p.n}</h3><p>${p.d}</p><div class="pr">${p.o?`<s>${R(p.o)}</s>`:""}${R(p.p)}</div><span class="stk ${p.s?"ok":"no"}">${p.s?"● Disponível":"● Indisponível"}</span><p style="font-size:.8rem">Produto demonstrativo.</p><button class="btn" data-a="${p.id}" ${p.s?"":"disabled"}>COMPRAR</button></div></div>`)}
 if(t.id=="wl"){e.preventDefault();window.open(`https://wa.me/${WA}`,"_blank","noopener")}});
 // rolagem
-function obs(){const els=document.querySelectorAll(".rv:not(.in)");if(!("IntersectionObserver" in window)){els.forEach(e=>e.classList.add("in"));return}const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}}),{threshold:.1});els.forEach(e=>io.observe(e))}
+// Revelação progressiva: em dispositivos móveis o conteúdo fica visível
+// sem depender de IntersectionObserver durante a rolagem (Safari/iOS).
+const mobileSafe = window.matchMedia && window.matchMedia("(hover: none), (pointer: coarse)").matches;
+let revealObserver = null;
+function obs(){
+  const els = document.querySelectorAll(".rv:not(.in)");
+  if(mobileSafe || !("IntersectionObserver" in window)){
+    els.forEach(e=>{e.classList.add("in");e.style.opacity="1";e.style.transform="none"});
+    return;
+  }
+  if(!revealObserver){
+    revealObserver = new IntersectionObserver(entries=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting){
+          entry.target.classList.add("in");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    },{threshold:0.08,rootMargin:"0px 0px 40px 0px"});
+  }
+  els.forEach(el=>revealObserver.observe(el));
+}
 const hin=$("#hin"),hart=$("#hart");if(!matchMedia("(pointer:coarse)").matches){let tk=0;addEventListener("scroll",()=>{if(tk)return;tk=requestAnimationFrame(()=>{tk=0;const h=Math.max(innerHeight,1),y=Math.min(scrollY,h);hin.style.transform=`translateY(${y*.35}px)`;hin.style.opacity=Math.max(0,1-y/(h*.8));hart.style.translate=`0 ${-y*.2}px`;hart.style.scale=1+y/h*.25})},{passive:true})}
 // partículas
 const cv=$("#pc"),cx=cv&&cv.getContext?cv.getContext("2d"):null;let W=0,H=0;const ps=[...Array(innerWidth<760?25:55)].map(()=>({x:Math.random(),y:Math.random(),r:Math.random()*1.8+.4,v:Math.random()*.0004+.0001}));
