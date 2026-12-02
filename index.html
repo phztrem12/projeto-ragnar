@@ -123,6 +123,44 @@ header{padding-left:max(5vw,env(safe-area-inset-left));padding-right:max(5vw,env
 @media(max-width:380px){.cats{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.pc .row .btn{font-size:.64rem;padding:9px 5px}.intro-kicker{letter-spacing:.16em}.intro-copy{letter-spacing:.1em}}
 @media(prefers-reduced-motion:reduce){#intro *{animation:none!important}}
 
+
+/* Ajuste de largura e imagens reais dos produtos */
+html,body{width:100%;max-width:100%;overflow-x:hidden}
+body{position:relative}
+section,header,footer{width:100%;max-width:100%;min-width:0}
+section>*{min-width:0;max-width:100%}
+img{max-width:100%}
+.product-photo{display:block;width:100%;height:100%;max-height:100%;object-fit:contain;object-position:center;padding:8px;filter:drop-shadow(0 12px 18px rgba(0,0,0,.42))}
+.pc .art{width:100%;min-width:0;height:190px;overflow:hidden;border-radius:7px;background:radial-gradient(circle,#24242b 0%,#101014 62%,transparent 100%)}
+.pc .art .product-photo{height:100%;width:100%;padding:10px}
+.sl .product-photo{position:absolute;top:18px;left:8%;width:84%;height:245px;object-fit:contain}
+#hart .product-photo{width:100%;height:auto;max-height:440px;object-fit:contain}
+#lart .product-photo{width:100%;height:auto;max-height:420px;object-fit:contain}
+.pd .art{height:260px;min-width:0;overflow:hidden;border-radius:8px;background:radial-gradient(circle,#24242b,#101014 70%)}
+@media(max-width:760px){
+  html,body{width:100%;max-width:100%;overflow-x:hidden}
+  section{width:100%;max-width:100%;padding-left:16px;padding-right:16px}
+  header{left:0;right:0;width:100%;padding-left:16px;padding-right:16px;gap:10px}
+  .hin,.hin>*{max-width:100%;min-width:0}
+  .hin .logo{overflow-wrap:anywhere}
+  .stage{width:100%;max-width:100%;overflow:hidden;height:380px}
+  .sl{width:min(82vw,320px);max-width:calc(100vw - 36px);margin-left:calc(min(82vw,320px)/-2)}
+  .cats,.grid{width:100%;max-width:100%;min-width:0}
+  .pc{min-width:0;width:100%;overflow:hidden}
+  .pc .art{height:130px}
+  .bar{width:100%;min-width:0}
+  .bar select,.bar input{max-width:100%;min-width:0}
+  #lan{width:100%;min-width:0}
+  footer{padding-left:18px;padding-right:18px;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .intro-content{max-width:100%;min-width:0}
+}
+@media(max-width:380px){
+  .pc .art{height:112px}
+  .pc{padding:9px}
+  .pc .pr{font-size:1rem}
+  footer{grid-template-columns:1fr}
+}
+
 </style></head><body>
 <div id="intro" role="dialog" aria-label="Abertura RAGNAR GAME STORE" aria-modal="true">
   <div class="intro-grid"></div><div class="intro-glow"></div>
@@ -201,6 +239,20 @@ kb:`<rect x="20" y="70" width="160" height="60" rx="8" fill="#111" stroke="${c}"
 gm:`<rect x="60" y="25" width="80" height="120" rx="4" fill="#0a0a0a" stroke="${c}" stroke-width="2"/><rect x="68" y="35" width="64" height="55" fill="${c}" opacity=".7"/><rect x="68" y="100" width="64" height="8" fill="${f}"/>`,
 ac:`<circle cx="100" cy="90" r="48" fill="#111" stroke="${c}" stroke-width="3"/><rect x="85" y="70" width="30" height="40" rx="4" fill="${f}"/>`};
 return `<svg viewBox="0 0 200 180" xmlns="http://www.w3.org/2000/svg">${g}<ellipse cx="100" cy="170" rx="55" ry="6" fill="#000" opacity=".6"/>${m[t]}</svg>`}
+const IMG={
+ p1:"https://pim.powerbuy.co.th/record_file/content_file/catalog/product/0/0/000273659_cfi-1118a_01.jpg",
+ p2:"https://pim.powerbuy.co.th/record_file/content_file/catalog/product/0/0/000273659_cfi-1118a_01.jpg",
+ p3:"https://cms-assets.xboxservices.com/assets/70/73/7073f8d2-dfa2-48e8-b8dc-54525fcc45ea.png?n=HMC-Series-X_BuyBox_02_Image_829x799.png",
+ p5:"https://store.nintendo.co.za/cdn/shop/files/NintendoSwitch2-HW-331_1400x1400.png?v=1747115653",
+ p6:"https://store.nintendo.co.za/cdn/shop/files/NintendoSwitch2-HW-331_1400x1400.png?v=1747115653",
+ p8:"https://www.gamers-stop.com/cdn/shop/files/PhotoGrid_Plus_1607288454425_704680f3-79d4-40aa-83b0-67ad78f46c92.jpg?v=1683840660",
+ p9:"https://bfasset.costco-static.com/U447IH35/as/jz8btsxsqq8rkc5wnpp3ttf8/1804616-847__1?auto=webp&format=jpg",
+ p10:"https://assets.razerzone.com/eeimages/support/products/1709/1709-blackwidow-v3-tkl.png"
+};
+function productVisual(p){
+ const src=IMG[p.id];
+ return src ? '<img class="product-photo" src="' + src + '" alt="' + p.n + '" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.style.display=\'none\'">' : art(p.t,p.col);
+}
 const P=[
 {id:"p1",n:"PlayStation 5",b:"Sony",c:"Consoles",t:"ps",col:"#2a6bff",p:3999,o:4499,s:1,sold:90,d:"Console de nova geração com SSD ultrarrápido."},
 {id:"p2",n:"PlayStation 5 Slim",b:"Sony",c:"Consoles",t:"sl",col:"#6aa0ff",p:3799,s:1,sold:80,d:"Design compacto e mais leve."},
@@ -219,7 +271,7 @@ const save=()=>{try{localStorage.setItem("rg",JSON.stringify(cart))}catch(e){}};
 const find=id=>P.find(x=>x.id==id);
 function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.k);toast.k=setTimeout(()=>t.classList.remove("on"),1800)}
 function card(p){const off=p.o?Math.round((1-p.p/p.o)*100):0;
-return `<article class="pc rv">${p.nw?'<span class="tag">NOVO</span>':""}<div class="art">${art(p.t,p.col)}</div><small>${p.b} · ${p.c}</small><h3>${p.n}</h3>
+return `<article class="pc rv">${p.nw?'<span class="tag">NOVO</span>':""}<div class="art">${productVisual(p)}</div><small>${p.b} · ${p.c}</small><h3>${p.n}</h3>
 <div class="pr">${p.o?`<s>${R(p.o)}</s>`:""}${R(p.p)}${off?`<i>-${off}%</i>`:""}</div><small>ou 10x de ${R(p.p/10)} (demo)</small>
 <span class="stk ${p.s?"ok":"no"}">${p.s?"● Disponível":"● Indisponível"}</span>
 <div class="row"><button class="btn" data-a="${p.id}" ${p.s?"":"disabled style='opacity:.4'"}>COMPRAR</button><button class="btn ghost" data-d="${p.id}">DETALHES</button></div></article>`}
@@ -233,10 +285,10 @@ $("#fb").innerHTML='<option value="">Todas as marcas</option>'+[...new Set(P.map
 ["#q","#fc","#fb","#fp","#fs","#fa"].forEach(i=>$(i).addEventListener("input",render));
 $("#offg").innerHTML=P.filter(p=>p.o).map(card).join("");
 $("#catg").innerHTML=CATS.map(c=>`<button class="cat rv" data-c="${c}">${art(CT[c],"#ff1e2d")}<h3>${c}</h3></button>`).join("");
-$("#hart").innerHTML=art("ps","#ff1e2d");$("#lart").innerHTML=art("sw","#ff1e2d");
+$("#hart").innerHTML=productVisual(find("p1"));$("#lart").innerHTML=productVisual(find("p6"));
 // carrossel
 const C=P.slice(0,6);let ix=0;
-$("#stage").innerHTML=C.map(p=>`<div class="sl" style="background:radial-gradient(circle at 50% 30%,${p.col}55,#0a0a0b 70%)">${art(p.t,p.col)}<h3>${p.n}</h3><p>${p.d}</p><button class="btn" data-d="${p.id}">VER PRODUTO</button></div>`).join("");
+$("#stage").innerHTML=C.map(p=>`<div class="sl" style="background:radial-gradient(circle at 50% 30%,${p.col}55,#0a0a0b 70%)">${productVisual(p)}<h3>${p.n}</h3><p>${p.d}</p><button class="btn" data-d="${p.id}">VER PRODUTO</button></div>`).join("");
 $("#dots").innerHTML=C.map((_,i)=>`<button class="dot" data-i="${i}" aria-label="Item ${i+1}"></button>`).join("");
 function pos(){document.querySelectorAll(".sl").forEach((e,k)=>{const d=k-ix,a=Math.abs(d);e.style.transform=`translateX(${d*58}%) translateZ(${-a*180}px) rotateY(${-d*28}deg) scale(${1-a*.08})`;e.style.opacity=a>2?0:1-a*.28;e.style.zIndex=9-a;e.style.pointerEvents=a?"none":"auto";e.style.boxShadow=a?"none":"0 0 60px "+C[k].col+"66"});
 document.querySelectorAll(".dot").forEach((e,k)=>e.classList.toggle("on",k==ix))}
@@ -264,7 +316,7 @@ document.addEventListener("click",e=>{const t=e.target.closest("button,a");if(!t
 if(D.a)add(D.a);else if(D.pl){cart[D.pl]++;drawCart()}else if(D.m){if(--cart[D.m]<1)delete cart[D.m];drawCart()}else if(D.r){delete cart[D.r];drawCart()}
 else if(D.l)open(`<h3>${LEG[D.l][0]}</h3><p>${LEG[D.l][1]}</p>`);
 else if(D.c){$("#fc").value=D.c;render();$("#loja").scrollIntoView()}
-else if(D.d){const p=find(D.d);open(`<div class="pd"><div class="art">${art(p.t,p.col)}</div><div><small>${p.b} · ${p.c}</small><h3 style="font-size:1.6rem">${p.n}</h3><p>${p.d}</p><div class="pr">${p.o?`<s>${R(p.o)}</s>`:""}${R(p.p)}</div><span class="stk ${p.s?"ok":"no"}">${p.s?"● Disponível":"● Indisponível"}</span><p style="font-size:.8rem">Produto demonstrativo.</p><button class="btn" data-a="${p.id}" ${p.s?"":"disabled"}>COMPRAR</button></div></div>`)}
+else if(D.d){const p=find(D.d);open(`<div class="pd"><div class="art">${productVisual(p)}</div><div><small>${p.b} · ${p.c}</small><h3 style="font-size:1.6rem">${p.n}</h3><p>${p.d}</p><div class="pr">${p.o?`<s>${R(p.o)}</s>`:""}${R(p.p)}</div><span class="stk ${p.s?"ok":"no"}">${p.s?"● Disponível":"● Indisponível"}</span><p style="font-size:.8rem">Produto demonstrativo.</p><button class="btn" data-a="${p.id}" ${p.s?"":"disabled"}>COMPRAR</button></div></div>`)}
 if(t.id=="wl"){e.preventDefault();window.open(`https://wa.me/${WA}`,"_blank","noopener")}});
 // rolagem
 // Revelação progressiva: em dispositivos móveis o conteúdo fica visível
